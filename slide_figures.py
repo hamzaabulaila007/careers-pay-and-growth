@@ -60,47 +60,54 @@ def chart_breakdown():
     plt.close()
 
 
-NUDGE = {  # label offsets so nothing overlaps
-    "Nurses": (0, -0.30), "Software devs": (0, 0.26), "Data scientists": (0, -0.52),
-    "Info security": (0, 0.26), "Civil engineers": (-1.6, 0.26), "Teachers": (0, 0.26),
-    "Financial analysts": (4.0, -0.04), "Accountants": (-1.7, 0.24),
-    "IT managers": (1.4, 0.24), "Mgmt consultants": (-2.7, 0.22),
-    "PR specialists": (1.5, 0.22), "Marketing mgrs": (1.2, 0.22),
+# label offsets in points, so nothing sits on top of a dot or another label
+NUDGE = {
+    "Teachers": (0, 13), "PR specialists": (0, 13), "Accountants": (-6, 13),
+    "Nurses": (0, -22), "Civil engineers": (-52, -4), "Mgmt consultants": (-10, 13),
+    "Financial analysts": (62, -4), "Data scientists": (-14, -22),
+    "Info security": (6, 13), "Software devs": (26, -20),
+    "Marketing mgrs": (-18, 13), "IT managers": (-14, 13),
 }
 
 
-def chart_quadrant():
-    """Is the job growing, and do people stay in it?"""
-    xm, ym = 15.0, 3.5
+def chart_pay_vs_quitting():
+    """Does paying more actually keep people in the job?"""
     fig, ax = plt.subplots(figsize=(7.8, 4.5))
-    ax.axhspan(0, ym, 0, 1, color="#F7FAFC", zorder=0)
-    ax.add_patch(plt.Rectangle((xm, 0), 100, ym, color="#E6FFFA", zorder=0))
-    ax.axvline(xm, color="#CBD5E0", lw=1.2, zorder=1)
-    ax.axhline(ym, color="#CBD5E0", lw=1.2, zorder=1)
     for _, r in careers.iterrows():
-        good = r["pct_new"] >= xm and r["quit_rate"] < ym
-        ax.scatter(r["pct_new"], r["quit_rate"], s=330,
-                   color=GREEN if good else GRAY, edgecolor="white", lw=2, zorder=3)
-        dx, dy = NUDGE.get(r["label"], (0, 0.2))
-        ax.annotate(r["label"], (r["pct_new"], r["quit_rate"]),
-                    textcoords="offset points", xytext=(dx * 7, dy * 34),
+        if r["label"] == "Marketing mgrs":
+            color = RED
+        elif r["label"] == "Nurses":
+            color = GREEN
+        else:
+            color = GRAY
+        ax.scatter(r["median_wage"], r["quit_rate"], s=330,
+                   color=color, edgecolor="white", lw=2, zorder=3)
+        dx, dy = NUDGE.get(r["label"], (0, 13))
+        ax.annotate(r["label"], (r["median_wage"], r["quit_rate"]),
+                    textcoords="offset points", xytext=(dx, dy),
                     ha="center", fontsize=13.5, color="#2D3748", zorder=4)
-    ax.text(31, 2.05, "growing AND people stay", fontsize=14.5,
-            color=GREEN, fontweight="bold", ha="center")
-    ax.set_xlabel("Share of openings that are brand new jobs  →", fontsize=15)
+
+    ax.text(170000, 2.0, "If pay kept people here,\nthis would slope downward.\nIt doesn't.",
+            fontsize=13.5, color="#4A5568", ha="right", va="center", style="italic")
+
+    ax.set_xlabel("Median pay", fontsize=15)
     ax.set_ylabel("% quitting the field each year", fontsize=15)
-    ax.set_xlim(-5, 46)
-    ax.set_ylim(1.4, 5.8)
+    ax.set_xlim(55000, 192000)
+    ax.set_ylim(1.4, 5.9)
+    ax.set_xticks([60000, 90000, 120000, 150000, 180000])
+    ax.set_xticklabels(["$60K", "$90K", "$120K", "$150K", "$180K"])
     ax.tick_params(labelsize=13)
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
+    ax.grid(axis="y", color="#E2E8F0", lw=0.9)
+    ax.set_axisbelow(True)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
     plt.tight_layout()
-    plt.savefig("figures/slide_stay_or_leave.png", dpi=170)
+    plt.savefig("figures/slide_pay_vs_quitting.png", dpi=170)
     plt.close()
 
 
 if __name__ == "__main__":
     chart_breakdown()
-    chart_quadrant()
+    chart_pay_vs_quitting()
     print("wrote figures/slide_openings_breakdown.png")
-    print("wrote figures/slide_stay_or_leave.png")
+    print("wrote figures/slide_pay_vs_quitting.png")

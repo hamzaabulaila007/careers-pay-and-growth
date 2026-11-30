@@ -72,16 +72,17 @@ defend.
   somebody leaving and somebody else taking their desk. "Teaching always has openings" is true and
   it is not good news.
 
-![Is the job growing, and do people stay in it](figures/slide_stay_or_leave.png)
+![Median pay against the percent quitting the field each year](figures/slide_pay_vs_quitting.png)
 
-*Share of openings that are new jobs, against the percent of people who quit the field each year.*
+*Median annual wage against the percent of people who leave that occupation entirely in an average year.*
 
-- **Paying more doesn't keep people in a job.** Wage and quit rate correlate **+0.24**, slightly the
-  wrong way. Marketing Managers are the second highest paid job here ($166,790) and have the
-  highest quit rate of all 12 (**5.2%** a year). Registered Nurses are paid in the middle ($97,550)
-  and have the lowest (**2.0%**).
-- **Three jobs land in the good corner** - growing *and* holding onto people: Data Scientists,
-  Information Security Analysts and Software Developers.
+- **Paying more doesn't keep people in a job.** If it did, this chart would slope downward, and it
+  doesn't. Marketing Managers are the second highest paid job here ($166,790) and have the highest
+  quit rate of all 12 (**5.2%** a year). Registered Nurses are paid in the middle ($97,550) and have
+  the lowest (**2.0%**). The correlation is **+0.24**, so if anything it leans the wrong way.
+- **The jobs that are both growing and holding onto people** are Data Scientists, Information
+  Security Analysts and Software Developers: each gets a high share of its openings from brand new
+  jobs *and* sits below 3.2% on quitting.
 
 ### What this misses
 
@@ -92,8 +93,9 @@ hard to argue with.
 
 The real gap is that BLS counts someone switching occupations without saying whether they were
 pushed out or got a better offer, so a high quit rate isn't automatically a bad job. Nursing is the
-case my chart handles worst. It has the lowest quit rate of anything here, people clearly stay in
-it, it just isn't expanding, and my two axes squash that into the same grey box as teaching.
+case to watch. It has the lowest quit rate of anything here, so people clearly stay in it, but it
+also gets only 11% of its openings from growth. "People stay" and "the field is expanding" are two
+different things, and nursing is high on one and low on the other.
 
 ## How to reproduce
 
