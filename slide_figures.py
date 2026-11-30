@@ -4,6 +4,9 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
+# match the Times New Roman on the rest of my slides
+plt.rcParams["font.family"] = "Times New Roman"
+
 SHORT = {
     "Registered Nurses": "Nurses",
     "Software Developers": "Software devs",
