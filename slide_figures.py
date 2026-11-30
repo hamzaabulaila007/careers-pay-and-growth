@@ -31,11 +31,11 @@ careers["label"] = careers["occupation"].map(SHORT)
 def chart_breakdown():
     """100% stacked bar: what is actually behind each job's openings."""
     d = careers.sort_values("pct_new")
-    fig, ax = plt.subplots(figsize=(10, 5.6))
+    fig, ax = plt.subplots(figsize=(7.8, 4.4))
     left = d["pct_new"] * 0
     for col, color, name in (("pct_new", GREEN, "Brand new jobs"),
-                             ("pct_retire", BLUE, "People retiring"),
-                             ("pct_quit", RED, "People leaving the field")):
+                             ("pct_retire", BLUE, "Retiring"),
+                             ("pct_quit", RED, "Leaving the field")):
         ax.barh(d["label"], d[col], left=left, color=color, height=0.74, label=name)
         left = left + d[col]
     for i, (_, r) in enumerate(d.iterrows()):
@@ -49,19 +49,18 @@ def chart_breakdown():
     ax.tick_params(labelsize=15, length=0)
     for s in ("top", "right", "bottom", "left"):
         ax.spines[s].set_visible(False)
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.14), ncol=3,
-              fontsize=14, frameon=False)
-    ax.set_title("Green = the job actually growing. Red = people walking away.",
-                 fontsize=16, pad=14, color="#2D3748")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.13), ncol=3,
+              fontsize=12.5, frameon=False, handlelength=1.4,
+              columnspacing=1.4, handletextpad=0.5)
     plt.tight_layout()
     plt.savefig("figures/slide_openings_breakdown.png", dpi=170)
     plt.close()
 
 
 NUDGE = {  # label offsets so nothing overlaps
-    "Nurses": (0, -0.26), "Software devs": (0, 0.24), "Data scientists": (-1.4, 0.24),
-    "Info security": (0, 0.24), "Civil engineers": (-2.4, 0.22), "Teachers": (1.4, 0.22),
-    "Financial analysts": (4.3, -0.06), "Accountants": (-1.7, 0.22),
+    "Nurses": (0, -0.30), "Software devs": (0, 0.26), "Data scientists": (0, -0.52),
+    "Info security": (0, 0.26), "Civil engineers": (-1.6, 0.26), "Teachers": (0, 0.26),
+    "Financial analysts": (4.0, -0.04), "Accountants": (-1.7, 0.24),
     "IT managers": (1.4, 0.24), "Mgmt consultants": (-2.7, 0.22),
     "PR specialists": (1.5, 0.22), "Marketing mgrs": (1.2, 0.22),
 }
@@ -70,7 +69,7 @@ NUDGE = {  # label offsets so nothing overlaps
 def chart_quadrant():
     """Is the job growing, and do people stay in it?"""
     xm, ym = 15.0, 3.5
-    fig, ax = plt.subplots(figsize=(10, 5.8))
+    fig, ax = plt.subplots(figsize=(7.8, 4.5))
     ax.axhspan(0, ym, 0, 1, color="#F7FAFC", zorder=0)
     ax.add_patch(plt.Rectangle((xm, 0), 100, ym, color="#E6FFFA", zorder=0))
     ax.axvline(xm, color="#CBD5E0", lw=1.2, zorder=1)
@@ -86,8 +85,8 @@ def chart_quadrant():
     ax.text(31, 2.05, "growing AND people stay", fontsize=14.5,
             color=GREEN, fontweight="bold", ha="center")
     ax.set_xlabel("Share of openings that are brand new jobs  →", fontsize=15)
-    ax.set_ylabel("People quitting each year (%)  ·  lower is better", fontsize=15)
-    ax.set_xlim(-3, 44)
+    ax.set_ylabel("% quitting the field each year", fontsize=15)
+    ax.set_xlim(-5, 46)
     ax.set_ylim(1.4, 5.8)
     ax.tick_params(labelsize=13)
     for s in ("top", "right"):
