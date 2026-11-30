@@ -1,13 +1,13 @@
-soc_code,occupation,median_wage,employment,growth_pct,annual_openings,education
-11-3021,Computer and Information Systems Managers,175140,670570,15.8,53.5,Bachelor's degree
-11-2021,Marketing Managers,166790,395240,6.9,34.0,Bachelor's degree
-15-1252,Software Developers,135980,1687890,10.2,95.3,Bachelor's degree
-15-1212,Information Security Analysts,129180,190650,21.0,14.1,Bachelor's degree
-15-2051,Data Scientists,120230,262440,34.6,24.8,Bachelor's degree
-13-2051,Financial and Investment Analysts,102740,361980,7.2,24.7,Bachelor's degree
-13-1111,Management Analysts,101860,898280,10.1,94.1,Bachelor's degree
-17-2051,Civil Engineers,100840,367840,6.4,22.7,Bachelor's degree
-29-1141,Registered Nurses,97550,3379720,5.6,180.8,Bachelor's degree
-13-2011,Accountants and Auditors,83680,1449500,5.0,115.3,Bachelor's degree
-27-3031,Public Relations Specialists,74750,283380,1.8,23.0,Bachelor's degree
-25-2021,Elementary School Teachers,63970,1388390,-0.4,87.5,Bachelor's degree
+soc_code,occupation,median_wage,employment,growth_pct,annual_openings,education,emp_change,new_seats_yr,exits_yr,transfers_yr,exit_rate,quit_rate,pct_new,pct_retire,pct_quit
+15-2051,Data Scientists,120230,262440,34.6,24.8,Bachelor's degree,95.4,9.54,5.6,9.7,1.7,3.0,38.406,22.544,39.05
+15-1212,Information Security Analysts,129180,190650,21.0,14.1,Bachelor's degree,40.6,4.06,3.5,6.5,1.6,3.1,28.876,24.893,46.23
+11-3021,Computer and Information Systems Managers,175140,670570,15.8,53.5,Bachelor's degree,108.1,10.81,11.9,30.7,1.6,4.2,20.24,22.28,57.48
+15-1252,Software Developers,135980,1687890,10.2,95.3,Bachelor's degree,174.7,17.47,25.6,52.3,1.4,2.9,18.318,26.843,54.839
+13-1111,Management Analysts,101860,898280,10.1,94.1,Bachelor's degree,109.2,10.92,35.9,47.4,3.2,4.2,11.59,38.102,50.308
+13-2051,Financial and Investment Analysts,102740,361980,7.2,24.7,Bachelor's degree,27.1,2.71,7.4,14.6,1.9,3.7,10.967,29.947,59.085
+29-1141,Registered Nurses,97550,3379720,5.6,180.8,Bachelor's degree,194.7,19.47,88.3,73.0,2.5,2.0,10.771,48.847,40.383
+17-2051,Civil Engineers,100840,367840,6.4,22.7,Bachelor's degree,24.5,2.45,7.7,12.6,1.9,3.2,10.769,33.846,55.385
+11-2021,Marketing Managers,166790,395240,6.9,34.0,Bachelor's degree,29.1,2.91,8.2,22.9,1.9,5.2,8.556,24.111,67.333
+13-2011,Accountants and Auditors,83680,1449500,5.0,115.3,Bachelor's degree,79.4,7.94,44.1,63.2,2.7,3.9,6.89,38.268,54.842
+27-3031,Public Relations Specialists,74750,283380,1.8,23.0,Bachelor's degree,5.7,0.57,7.4,15.1,2.3,4.8,2.471,32.076,65.453
+25-2021,Elementary School Teachers,63970,1388390,-0.4,87.5,Bachelor's degree,-5.8,0.0,42.5,45.6,3.0,3.2,0.0,48.241,51.759

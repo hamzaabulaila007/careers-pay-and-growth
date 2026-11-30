@@ -1,77 +1,117 @@
-# Which Careers Offer the Best Combination of Pay and Growth?
+# Not All Job Openings Mean the Same Thing
 
 Hamza Abulaila
 INFO 4617 Web Data Science, CU Boulder
 
 ## About this project
 
-Most people look at salary when they pick a career, but that doesn't tell you if the job will
-actually be there later. For this project I'm looking at 12 occupations that college students
-might realistically go into, and comparing the median annual wage for each one against how much
-the job is projected to grow and how many openings it has each year from 2025 to 2035. The data
-comes from two public BLS datasets that I'll join on occupation codes. I don't think the highest
-paying jobs will also be the fastest growing ones, and that's basically what I want to find out.
+I started this project comparing pay, growth and job openings for 12 occupations that college
+students actually go into. Partway through I checked whether the openings column was telling me
+anything on its own, and it wasn't. It correlates 0.96 with how many people already work in the
+job, so ranking careers by openings is basically ranking them by size.
+
+So I changed the question. BLS publishes *why* each opening exists, split three ways: the field
+adding a brand new seat, somebody retiring, or somebody quitting that line of work entirely. Those
+three mean completely different things if you're about to graduate, and the single openings number
+every careers site quotes hides which one you're walking into.
+
+The question this repo answers: **when a job has a lot of openings, is that because the field is
+growing, or because people keep leaving it?**
 
 ## Data
 
-Both files come from the U.S. Bureau of Labor Statistics and I downloaded them on **November 7, 2026** by running `collect.py`:
+Two files from the U.S. Bureau of Labor Statistics, downloaded **November 7, 2026** by running `collect.py`:
 
 - **Occupational Employment and Wage Statistics (OEWS), May 2025** - median annual wages and how many people have each job. <https://www.bls.gov/oes/special-requests/oesm25nat.zip>
-- **Employment Projections, Table 1.2** - projected growth from 2025 to 2035, average annual openings, and the education you typically need. <https://www.bls.gov/emp/ind-occ-matrix/occupation.xlsx>
+- **Employment Projections** - <https://www.bls.gov/emp/ind-occ-matrix/occupation.xlsx>. I use two sheets out of this one workbook:
+  - **Table 1.2** for projected growth 2025-2035, average annual openings, and typical entry education.
+  - **Table 1.10** for the separations split, which is the sheet this whole project ended up depending on.
 
-`clean.py` joins the two on the SOC occupation code and pulls out the 12 occupations I picked. The cleaned file is `data/careers_clean.csv`, **12 rows**, and all 12 matched with no missing values. Fields are explained in `data/README.md`, and `data/cleaning-output.txt` is what `clean.py` printed when I ran it.
+`clean.py` joins all three on the SOC occupation code and keeps my 12 occupations. The result is
+`data/careers_clean.csv`, **12 rows**, all 12 matched with no missing values. Fields are explained
+in `data/README.md`, and `data/cleaning-output.txt` is what `clean.py` printed when I ran it.
 
-What I left out: the raw downloads in `data/raw/` are gitignored. They're about 700 KB of BLS spreadsheets covering every occupation in the country, and I only need 12 rows of it, so there's no reason to commit the whole thing when `collect.py` re-downloads it in a few seconds. There's no personal information in any of this, since BLS reports occupation-level totals and not individual people.
+The raw downloads in `data/raw/` are gitignored. They're about 700 KB of spreadsheets covering
+every occupation in the country and I only need 12 rows, so there's no point committing them when
+`collect.py` re-downloads them in a few seconds. No personal information anywhere in this, since
+BLS reports occupation-level totals and not individual people.
 
 ## Methods
 
-I picked 12 occupations that I think college students actually consider, spread across tech,
-business, marketing, healthcare, engineering and education. I went by SOC occupation code so the
-two BLS files would line up, since the job titles are worded a bit differently between them.
+I picked 12 occupations across tech, business, marketing, healthcare, engineering and education,
+and joined on SOC code because the job titles are worded differently between the two files.
 
-`collect.py` downloads the two files and `clean.py` joins them on `soc_code` and writes
-`data/careers_clean.csv`. All 12 matched with nothing missing. `analysis.ipynb` does the rest: it
-checks the correlation between pay and growth and between pay and openings, makes the two figures,
-ranks the occupations separately on all three measures, and then builds one combined score.
+The actual method is simple. BLS gives three numbers per occupation: employment change, labor force
+exits, and occupational transfers. Add them up and you get that job's yearly openings. Divide each
+one by that total and you get the share of openings coming from growth, from retirement, and from
+people leaving the field. That's it, one division. My three parts add back up to the openings total
+BLS publishes to within 0.6 thousand a year, which is rounding in their file.
 
-For the combined score I turned each measure into a z-score and averaged the three with equal
-weight. I did it that way because the three numbers are on completely different scales (dollars,
-percents, thousands of openings), so averaging them raw would just let the wage column decide
-everything. The ranking does depend on that choice, which I want to be upfront about.
+One judgment call: Elementary School Teachers are projected to shrink, so their employment change
+is negative. I floor new seats at zero rather than letting it go negative, which is how BLS reports
+it too. That's why they come out at exactly 0% new.
+
+I dropped the composite z-score ranking that was in my proposal. Once I had the three-way split it
+wasn't adding anything, and it buried the actual finding under a weighting choice I'd have had to
+defend.
 
 ## Findings
 
-These are preliminary, but the main thing already shows up: no single job wins on everything.
+![What is behind each job's openings](figures/slide_openings_breakdown.png)
 
-![Pay vs projected growth for 12 occupations](figures/wage_vs_growth.png)
+*Each bar is one occupation's yearly openings, split by cause. Sorted with the genuinely growing jobs on top.*
 
-*Each dot is one occupation, plotted by its 2025 median wage and its projected employment change through 2035.*
+- **Openings on their own are close to useless.** They correlate **0.96** with how big the
+  occupation already is. Nurses have the most openings (180,800 a year) because there are 3.4
+  million nurses, not because nursing is the easiest field to get into.
+- **Split them and the ranking flips.** Data Scientists have the *fewest* openings on my list
+  (24,800 a year) but the highest share of brand new ones at **38%**. Nurses have the most openings
+  and only **11%** new.
+- **Elementary teachers get 0% of their openings from growth.** 875,000 openings over the decade
+  and not one of them is a new job. The field is shrinking slightly, so every single opening is
+  somebody leaving and somebody else taking their desk. "Teaching always has openings" is true and
+  it is not good news.
 
-![Annual job openings for 12 occupations](figures/annual_openings.png)
+![Is the job growing, and do people stay in it](figures/slide_stay_or_leave.png)
 
-*Average yearly openings projected for 2025-2035, which counts people leaving the job and not just new positions.*
+*Share of openings that are new jobs, against the percent of people who quit the field each year.*
 
-A few things I found:
+- **Paying more doesn't keep people in a job.** Wage and quit rate correlate **+0.24**, slightly the
+  wrong way. Marketing Managers are the second highest paid job here ($166,790) and have the
+  highest quit rate of all 12 (**5.2%** a year). Registered Nurses are paid in the middle ($97,550)
+  and have the lowest (**2.0%**).
+- **Three jobs land in the good corner** - growing *and* holding onto people: Data Scientists,
+  Information Security Analysts and Software Developers.
 
-- **Three different jobs win the three measures.** Computer and Information Systems Managers pay the
-  most ($175,140), Data Scientists are growing fastest (+34.6%), and Registered Nurses have by far
-  the most openings (180,800 a year, almost double the next one).
-- **Pay and growth go together more than I expected.** The correlation is +0.46, so the better
-  paying jobs here do tend to be growing. In my proposal I guessed the opposite, so that part of my
-  hypothesis isn't really holding up with these 12.
-- **Pay and openings go the other way.** That correlation is -0.26, so the jobs with the most
-  openings tend to pay a bit less. Nurses, accountants and elementary teachers are all high on
-  openings and middle or low on pay.
-- **Openings is where the rankings fall apart.** Information Security Analysts are 4th in pay and
-  2nd in growth but dead last in openings, because it's a small occupation. A fast growing job can
-  still be hard to actually get hired into.
-- **Elementary School Teachers are the only one shrinking** (-0.4%), but they're still 5th in
-  openings, which is turnover rather than new jobs.
+### What this misses
 
-On the combined score Computer and Information Systems Managers come out first and Public Relations
-Specialists last. I'd treat that ordering loosely since it depends on weighting all three measures
-equally.
+These are projections, not what will actually happen, and they're national numbers so they say
+nothing about Colorado specifically. 12 occupations is a small sample that I picked myself, so I
+wouldn't lean on the correlations too hard, though the two ends of the pay-versus-quitting one are
+hard to argue with.
+
+The real gap is that BLS counts someone switching occupations without saying whether they were
+pushed out or got a better offer, so a high quit rate isn't automatically a bad job. Nursing is the
+case my chart handles worst. It has the lowest quit rate of anything here, people clearly stay in
+it, it just isn't expanding, and my two axes squash that into the same grey box as teaching.
 
 ## How to reproduce
 
-TODO - what to install and what order to run things in.
+You need Python 3 with pandas, matplotlib and openpyxl (openpyxl is what pandas uses to read the
+`.xlsx` files), plus jupyter if you want to run the notebook:
+
+```
+pip install pandas matplotlib openpyxl jupyter
+```
+
+Then run these in order from the repo root:
+
+```
+python collect.py        # downloads the two BLS files into data/raw/, takes a few seconds
+python clean.py          # joins them and writes data/careers_clean.csv
+python slide_figures.py  # writes the two charts into figures/
+jupyter notebook analysis.ipynb
+```
+
+`collect.py` skips anything it's already downloaded, so it's safe to re-run. If BLS has moved the
+files since November 2026 the URLs at the top of `collect.py` are the thing to check first.

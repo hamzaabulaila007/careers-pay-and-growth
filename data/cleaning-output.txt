@@ -7,17 +7,28 @@ employment         0
 growth_pct         0
 annual_openings    0
 education          0
+emp_change         0
+new_seats_yr       0
+exits_yr           0
+transfers_yr       0
+exit_rate          0
+quit_rate          0
+pct_new            0
+pct_retire         0
+pct_quit           0
 
-soc_code                                occupation  median_wage  employment  growth_pct  annual_openings         education
- 11-3021 Computer and Information Systems Managers       175140      670570        15.8             53.5 Bachelor's degree
- 11-2021                        Marketing Managers       166790      395240         6.9             34.0 Bachelor's degree
- 15-1252                       Software Developers       135980     1687890        10.2             95.3 Bachelor's degree
- 15-1212             Information Security Analysts       129180      190650        21.0             14.1 Bachelor's degree
- 15-2051                           Data Scientists       120230      262440        34.6             24.8 Bachelor's degree
- 13-2051         Financial and Investment Analysts       102740      361980         7.2             24.7 Bachelor's degree
- 13-1111                       Management Analysts       101860      898280        10.1             94.1 Bachelor's degree
- 17-2051                           Civil Engineers       100840      367840         6.4             22.7 Bachelor's degree
- 29-1141                         Registered Nurses        97550     3379720         5.6            180.8 Bachelor's degree
- 13-2011                  Accountants and Auditors        83680     1449500         5.0            115.3 Bachelor's degree
- 27-3031              Public Relations Specialists        74750      283380         1.8             23.0 Bachelor's degree
- 25-2021                Elementary School Teachers        63970     1388390        -0.4             87.5 Bachelor's degree
+biggest gap between my 3 parts and the published openings total: 0.6 thousand per year
+
+                               occupation  median_wage  annual_openings  pct_new  pct_retire  pct_quit  quit_rate
+                          Data Scientists       120230             24.8   38.406      22.544    39.050        3.0
+            Information Security Analysts       129180             14.1   28.876      24.893    46.230        3.1
+Computer and Information Systems Managers       175140             53.5   20.240      22.280    57.480        4.2
+                      Software Developers       135980             95.3   18.318      26.843    54.839        2.9
+                      Management Analysts       101860             94.1   11.590      38.102    50.308        4.2
+        Financial and Investment Analysts       102740             24.7   10.967      29.947    59.085        3.7
+                        Registered Nurses        97550            180.8   10.771      48.847    40.383        2.0
+                          Civil Engineers       100840             22.7   10.769      33.846    55.385        3.2
+                       Marketing Managers       166790             34.0    8.556      24.111    67.333        5.2
+                 Accountants and Auditors        83680            115.3    6.890      38.268    54.842        3.9
+             Public Relations Specialists        74750             23.0    2.471      32.076    65.453        4.8
+               Elementary School Teachers        63970             87.5    0.000      48.241    51.759        3.2
