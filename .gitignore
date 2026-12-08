@@ -3,4 +3,9 @@ api_keys.json
 .DS_Store
 __pycache__/
 .ipynb_checkpoints/
-data/raw/
+
+# the raw BLS spreadsheets are big and the collection script re-downloads them
+data/raw/*
+
+# ...but I do keep the robots.txt I checked before collecting, as evidence
+!data/raw/bls_robots.txt
